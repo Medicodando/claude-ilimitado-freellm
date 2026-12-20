@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Claude Ilimitado com APIs Grátis — FreeLLMAPI</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;background:#0d0d0d;color:#e8e8e8;line-height:1.6}
+h1{color:#fff} h2{color:#7dd3fc;border-bottom:1px solid #333;padding-bottom:4px}
+a{color:#38bdf8} code{background:#1a1a1a;padding:2px 6px;border-radius:4px;font-size:13px}
+table{border-collapse:collapse;width:100%} td,th{border:1px solid #333;padding:8px;text-align:left}
+.step{background:#161616;border:1px solid #2a2a2a;border-radius:8px;padding:16px;margin:16px 0}
+ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<h1>Claude Ilimitado com APIs Grátis</h1>
+<p>Fonte: Fabiano Carvalho — <a href="https://youtu.be/LhGhP1vxA8w">YouTube</a> | Projeto: <a href="https://github.com/tashfeenahmed/freellmapi">FreeLLMAPI (GitHub)</a> | Guia pago: <a href="https://aula.vibehub.academy/guia?p=claude-sem-limite">Vibehub Academy</a></p>
+<p><b>7,4 bilhões de tokens grátis/mês</b> · 34 provedores · 635 endpoints · 788 milhões/mês só com as 5 chaves iniciais</p>
+<div class="step"><h2>Passo 1 — Instalar o FreeLLMAPI</h2>
+<ol><li>Baixar o instalador no GitHub (.exe Windows / .dmg Mac / AppImage Linux)</li>
+<li>Instalar sem login ou conta</li>
+<li>Abrir a interface: abas Models, Playground, Keys, Agents, Strategy, Anthropic</li></ol></div>
+<div class="step"><h2>Passo 2 — Obter as 5 chaves grátis (sem cartão)</h2>
+<ol>
+<li><b>Google AI Studio</b> — <a href="https://aistudio.google.com">aistudio.google.com</a> — login Google, criar API Key, selecionar 15 modelos Gemini/Gemma</li>
+<li><b>NVIDIA</b> — <a href="https://build.nvidia.com">build.nvidia.com</a> — gerar Key (válida 12 meses), 16 modelos; Base URL: <code>https://integrate.api.nvidia.com/v1</code></li>
+<li><b>Zhipu AI / Z.ai</b> — <a href="https://z.ai">z.ai</a> — login Google, chave na seção de chaves (GLM)</li>
+<li><b>Cloudflare</b> — <a href="https://dash.cloudflare.com">dash.cloudflare.com</a> — Workers AI, criar token REST API + copiar Account ID da URL</li>
+<li><b>OpenRouter</b> — <a href="https://openrouter.ai">openrouter.ai</a> — criar Key, definir limite de crédito em $0 (só modelos :free)</li>
+</ol></div>
+<div class="step"><h2>Passo 3 — Configurar no FreeLLMAPI</h2>
+<ol><li>Aba Keys: colar as 5 chaves e selecionar os modelos de cada provedor</li>
+<li>Aba Strategy: escolher "smartest"</li>
+<li>Aba Anthropic: mapear slots — Opus → DeepSeek V4.1 Flash (NVIDIA); Sonnet → GLM 5.3 Flash (Zhipu); Haiku → Gemini Flash (Google)</li>
+<li>Salvar mapeamento e estratégia</li></ol></div>
+<div class="step"><h2>Passo 4 — Conectar no app do Claude</h2>
+<ol><li>Baixar e instalar o app — <a href="https://claude.com/download">claude.com/download</a></li>
+<li>Fazer logout da conta</li>
+<li>Abrir Modo Desenvolvedor (menu lateral ou Ajuda > Solução de Problemas)</li>
+<li>Third-Party Inference: Gateway <code>http://127.0.0.1:31415</code> · Credential Kind: Static API Key · Base URL <code>http://127.0.0.1:31415</code> · Unified API Key: chave do FreeLLMAPI · Auth Scheme: X-API-Key</li>
+<li>Aplicar e reiniciar; conferir "Using the Gateway"</li></ol></div>
+<div class="step"><h2>Passo 5 — Modo Auto (failover)</h2>
+<ol><li>Na aba Anthropic, setar todos os slots como "auto"</li>
+<li>O gateway alterna sozinho entre modelos grátis se um falhar ou bater limite (erro 429)</li></ol></div>
+<div class="step"><h2>Passo 6 — Validação</h2>
+<ol><li>Rodar o Cowork em uma tarefa real</li>
+<li>Comparar Opus 5.5 pago vs DeepSeek grátis no mesmo prompt, lado a lado</li>
+<li>Monitorar o painel 3D de gastos</li></ol></div>
+<div class="step"><h2>Alternativa simples (sem gateway)</h2>
+<p><a href="https://opencode.ai">OpenCode</a> — app grátis que já inclui DeepSeek V4.1 Flash, GLM e MiniMax embutidos.</p></div>
+<div class="step"><h2>Limitações honestas</h2>
+<ul><li>Capacidade limitada ao treino de cada modelo grátis</li>
+<li>Raciocínio longo em cadeia e contexto de milhões de tokens: Opus pago ainda ganha</li>
+<li>Rate limits variam; o modo auto mitiga mas não elimina</li>
+<li>Conteúdo no tier grátis do Gemini pode treinar produtos do Google</li></ul></div>
+<div class="step"><h2>Para plugar no Grok Build (não coberto no vídeo)</h2>
+<ol><li>Grok Build > Settings > Models > ativar chave OpenAI + Override OpenAI Base URL</li>
+<li>Apontar para <code>http://127.0.0.1:31415/v1</code></li>
+<li>Digitar model IDs na mão, sem prefixo de provedor</li>
+<li>Testar com prompt barato antes de trabalho pesado</li>
+<li>Verificar se aceita X-API-Key ou exige Bearer — só testando</li></ol></div>
+</body>
+</html>
